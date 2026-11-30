@@ -18,9 +18,9 @@ Output: `output/candidates.csv` and a phone-friendly page at `docs/index.html`
 4. **Actions tab → enable workflows.** Click **Run workflow** to test now.
 
 ## Schedule
-Runs at `02:00 UTC, Tuesday–Saturday`, processing the preceding Monday–Friday US
+Runs at `03:55 UTC, Tuesday–Saturday`, processing the preceding Monday–Friday US
 session. This avoids the Portfolio Manager ORB (22:15 UTC) and market conditions
-(23:00 UTC) scheduled jobs. Manual runs may still overlap other Alpaca jobs. It can also be started manually from the Actions tab. The overnight ORB job uses Alpaca historical SIP bars; obsolete daily, burst, anticipation and universe workflows are manual-only.
+(01:05 UTC) scheduled jobs. Manual runs may still overlap other Alpaca jobs. It can also be started manually from the Actions tab. The overnight ORB job uses Alpaca historical SIP bars; obsolete daily, burst, anticipation and universe workflows are manual-only.
 
 ## Credit budget
 The Alpaca fetcher batches symbols and stays below the configured historical-data
