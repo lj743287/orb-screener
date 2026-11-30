@@ -2,7 +2,10 @@ name: ORB screener (Alpaca nightly)
 
 on:
   schedule:
-    - cron: '15 22 * * 1-5'
+    # Tue-Sat UTC: process the preceding Mon-Fri US session.
+    # Leave the Portfolio Manager ORB (22:15) and market conditions (23:00)
+    # jobs time to finish before this separate Alpaca scan starts.
+    - cron: '0 2 * * 2-6'
   workflow_dispatch: {}
 
 permissions:

@@ -15,12 +15,12 @@ Output: `output/candidates.csv` and a phone-friendly page at `docs/index.html`
    - *(optional)* add a **Variable** `MAX_SYMBOLS` for local testing only. The nightly workflow explicitly scans the full universe.
 3. **Settings → Pages → Source: GitHub Actions.**
    Your watchlist will live at `https://<you>.github.io/<repo>/`.
-4. **Actions tab → enable workflows.** Click **Run workflow** to test now
-  .
+4. **Actions tab → enable workflows.** Click **Run workflow** to test now.
 
 ## Schedule
-Runs at `22:15 UTC, Monday–Friday`, safely after the US close in both daylight-saving
-periods. It can also be started manually from the Actions tab. The overnight ORB job uses Alpaca historical SIP bars; obsolete daily, burst, anticipation and universe workflows are manual-only.
+Runs at `02:00 UTC, Tuesday–Saturday`, processing the preceding Monday–Friday US
+session. This avoids the Portfolio Manager ORB (22:15 UTC) and market conditions
+(23:00 UTC) scheduled jobs. Manual runs may still overlap other Alpaca jobs. It can also be started manually from the Actions tab. The overnight ORB job uses Alpaca historical SIP bars; obsolete daily, burst, anticipation and universe workflows are manual-only.
 
 ## Credit budget
 The Alpaca fetcher batches symbols and stays below the configured historical-data
