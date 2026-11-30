@@ -25,11 +25,10 @@
 # WHY MONDAY TO FRIDAY: the run scans the same evening's close, so Monday
 # evening scans Monday. Tuesday-Saturday would miss every Monday close.
 
-name: Overnight scans
+name: Retired - Overnight scans
 
 on:
-  schedule:
-    - cron: "30 21 * * 1-5"
+  # Retired: ORB nightly is the only scheduled scanner.
   workflow_dispatch:
     inputs:
       mode:

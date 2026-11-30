@@ -22,11 +22,10 @@
 # every stock's price one at a time. That is slow but harmless here: nothing
 # else is running, and Actions minutes are free on a public repository.
 
-name: Build daily universe (weekly)
+name: Retired - Build daily universe (weekly)
 
 on:
-  schedule:
-    - cron: "0 1 * * 0"
+  # Retired: ORB nightly is the only scheduled scanner.
   workflow_dispatch: {}
 
 permissions:

@@ -55,7 +55,7 @@ from bars_cache import CACHE
 
 API_KEY = os.environ.get("TWELVE_DATA_KEY", "")
 DATA_PROVIDER = os.environ.get("ORB_DATA_PROVIDER", "alpaca").strip().lower()
-MAX_SYMBOLS = int(os.environ.get("MAX_SYMBOLS", "0"))
+MAX_SYMBOLS = int(os.environ.get("MAX_SYMBOLS", "0") or "0")
 THROTTLE = float(os.environ.get("THROTTLE_SEC", "1.2"))
 
 OUT_DIR = "output"
@@ -1034,9 +1034,9 @@ ORB Continuation Watchlist
 <p>
 <small>
 Price $3+ &middot;
-ADR 2%-10% &middot;
-45%-200% prior run-up &middot;
-above 50-MA &middot;
+ADR {P['ADR_MIN']:g}%-{P['ADR_MAX']:g}% &middot;
+{P['RUNUP_MIN']:g}%-{P['RUNUP_MAX']:g}% prior run-up &middot;
+above 50-MA and 200-MA (where available) &middot;
 coiling below a recent high &middot;
 no liquidity filter &middot;
 sorted by ADR (calmest first).
@@ -1118,10 +1118,10 @@ Copy tickers
 
         "criteria": {
             "price_min": 3.0,
-            "adr_min": 2.0,
-            "adr_max": 10.0,
-            "runup_min": 45.0,
-            "runup_max": 200.0,
+            "adr_min": P["ADR_MIN"],
+            "adr_max": P["ADR_MAX"],
+            "runup_min": P["RUNUP_MIN"],
+            "runup_max": P["RUNUP_MAX"],
             "liquidity_filter": False,
         },
     }

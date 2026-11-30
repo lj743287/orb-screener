@@ -177,7 +177,8 @@ def main():
 
     now = datetime.now(timezone.utc)
     start_date = (now - timedelta(days=LOOKBACK_DAYS)).date().isoformat()
-    end_date = now.date().isoformat()
+    end_date = (now - timedelta(minutes=20)).isoformat()
+    # Explicit time includes today's completed daily bar and respects delayed SIP access.
 
     print(
         f"Alpaca free ORB cache: {len(symbols)} symbols, up to {BARS} daily bars, "

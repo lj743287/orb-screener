@@ -22,11 +22,10 @@
 # Skipping leaves the previous result in place rather than blanking it, so
 # the tab never goes empty just because a run fired at an awkward moment.
 
-name: Intraday checks
+name: Retired - Intraday checks
 
 on:
-  schedule:
-    - cron: "7 14,15,16,17,18,19,20 * * 1-5"
+  # Retired: ORB nightly is the only scheduled scanner.
   workflow_dispatch: {}
 
 permissions:

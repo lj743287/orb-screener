@@ -12,19 +12,19 @@ Output: `output/candidates.csv` and a phone-friendly page at `docs/index.html`
 2. **Settings → Secrets and variables → Actions → New repository secret**
    - `APCA_API_KEY_ID` = your Alpaca API key ID
    - `APCA_API_SECRET_KEY` = your Alpaca secret key
-   - *(optional)* add a **Variable** `MAX_SYMBOLS` (e.g. `300`) to cap the scan while testing / to stay inside your daily credit budget. Leave unset for the full universe.
-3. **Settings → Pages → Source: Deploy from a branch → `main` / `docs`.**
+   - *(optional)* add a **Variable** `MAX_SYMBOLS` for local testing only. The nightly workflow explicitly scans the full universe.
+3. **Settings → Pages → Source: GitHub Actions.**
    Your watchlist will live at `https://<you>.github.io/<repo>/`.
 4. **Actions tab → enable workflows.** Click **Run workflow** to test now
-   (set `MAX_SYMBOLS=50` first so the test is cheap).
+  .
 
 ## Schedule
 Runs at `22:15 UTC, Monday–Friday`, safely after the US close in both daylight-saving
-periods. It can also be started manually from the Actions tab.
+periods. It can also be started manually from the Actions tab. The overnight ORB job uses Alpaca historical SIP bars; obsolete daily, burst, anticipation and universe workflows are manual-only.
 
 ## Credit budget
 The Alpaca fetcher batches symbols and stays below the configured historical-data
-request limit. Set `MAX_SYMBOLS` only when you deliberately want a smaller test run.
+request limit. For local tests only, set `MAX_SYMBOLS` to a smaller number.
 
 ## Parameters
 Edit the `P = dict(...)` block in `screener.py`:
