@@ -1,7 +1,7 @@
 {
   "scan_id": "orb",
   "label": "ORB Continuation",
-  "generated_utc": "2026-12-15T23:57:35Z",
+  "generated_utc": "2026-12-16T14:59:10Z",
   "status": "ok",
   "count": 53,
   "columns": [
@@ -22,7 +22,7 @@
       "runup_max": 1000.0,
       "liquidity_filter": false
     },
-    "universe": 5726
+    "universe": 5725
   },
   "rows": [
     {
@@ -528,7 +528,7 @@
         "runup": 59.7,
         "base_depth": 19.7,
         "ext10": -1.5,
-        "dvolM": 3902.3,
+        "dvolM": 3902.9,
         "trend200": "yes"
       }
     },
